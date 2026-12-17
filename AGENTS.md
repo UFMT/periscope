@@ -29,12 +29,13 @@ and `tools/legacy-m2/` have been completely removed).
   `/periscope/app/`.
 
 ### MongoDB (driver sync 5.x / Morphia 2)
-- **MongoDB:** Morphia 2.5.3 + `mongodb-driver-sync` 5.2.1. Connection via
+- **MongoDB:** Morphia 2.5.3 + `mongodb-driver-sync` 5.11.1 (aligned via
+  `mongodb-driver-bom`). Connection via
   `MONGODB_URI` (default `mongodb://localhost:27017`) and `MONGODB_DATABASE`
   (default `Periscope`).
   Morphia **2.5.x** is required with driver 5.x (`MapCodec` is final in bson 5;
-  Morphia 2.4.x cannot link). Jackson in the WAR is pinned to **2.17.0** (same
-  line as WildFly 34) and server Jackson modules are excluded in
+  Morphia 2.4.x cannot link). Jackson in the WAR is pinned to **2.18.13** (aligned
+  via `jackson-bom`) and server Jackson modules are excluded in
   `WEB-INF/jboss-deployment-structure.xml` so the seed YAML loader does not mix
   classloaders.
 - Server: **MongoDB 4.4+** works for local smoke; Docker Compose (`docker-compose.yml`
@@ -81,7 +82,10 @@ and `tools/legacy-m2/` have been completely removed).
   `./tools/enable-wildfly-openapi.sh` (embedded CLI, idempotent; automated in `Dockerfile`).
   Spec available at `GET http://localhost:8080/openapi`.
 - CI / CD: `.github/workflows/ci.yml` (`build`, `integration`, `frontend` with Vitest,
-  `dependency-check` with `failBuildOnCVSS=7`, and automated Docker `e2e` job on push/PR/dispatch).
+  and automated Docker `e2e` job on push/PR/dispatch).
+  OWASP dependency-check (`failBuildOnCVSS=7`, `aggregate`) runs in
+  `.github/workflows/dependency-check.yml` (`schedule` + `workflow_dispatch`, with
+  dedicated NVD cache and optional `NVD_API_KEY` secret).
   Staging deploy workflow: `.github/workflows/deploy-staging.yml` (`workflow_dispatch`
   with `confirm=DEPLOY`).
 - Coverage: JaCoCo 0.8.12 on `test` lifecycle (`*/target/site/jacoco/`).

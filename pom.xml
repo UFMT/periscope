@@ -19,16 +19,19 @@
       <jakartaee.version>10.0.0</jakartaee.version>
       <!-- 2.5.x required for mongodb-driver 5.x (MapCodec became final in bson 5) -->
       <morphia.version>2.5.3</morphia.version>
-      <mongodb.version>5.2.1</mongodb.version>
+      <mongodb.version>5.11.1</mongodb.version>
       <lucene.version>9.12.0</lucene.version>
       <pdfbox.version>3.0.3</pdfbox.version>
       <poi.version>5.3.0</poi.version>
-      <jackson.version>2.17.0</jackson.version>
+      <jackson.version>2.18.13</jackson.version>
+      <log4j.version>2.25.6</log4j.version>
+      <guava.version>33.7.2-jre</guava.version>
+      <jsoup.version>1.23.2</jsoup.version>
       <commons-io.version>2.16.1</commons-io.version>
       <junit.version>5.11.0</junit.version>
       <mockito.version>5.14.2</mockito.version>
       <assertj.version>3.26.3</assertj.version>
-      <testcontainers.version>1.20.4</testcontainers.version>
+      <testcontainers.version>1.21.4</testcontainers.version>
       <jacoco.version>0.8.12</jacoco.version>
       <dependency-check.version>11.1.1</dependency-check.version>
 
@@ -62,10 +65,13 @@
             <artifactId>morphia-core</artifactId>
             <version>${morphia.version}</version>
          </dependency>
+         <!-- Keep all MongoDB driver artifacts (sync, core, bson) aligned -->
          <dependency>
             <groupId>org.mongodb</groupId>
-            <artifactId>mongodb-driver-sync</artifactId>
+            <artifactId>mongodb-driver-bom</artifactId>
             <version>${mongodb.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
          </dependency>
          <dependency>
             <groupId>org.apache.lucene</groupId>
@@ -103,25 +109,31 @@
             <version>${pdfbox.version}</version>
          </dependency>
 
+         <!-- Keep all Jackson modules aligned in WEB-INF/lib (server modules excluded) -->
          <dependency>
-            <groupId>com.fasterxml.jackson.dataformat</groupId>
-            <artifactId>jackson-dataformat-yaml</artifactId>
+            <groupId>com.fasterxml.jackson</groupId>
+            <artifactId>jackson-bom</artifactId>
             <version>${jackson.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
          </dependency>
+         <!-- Override transitive log4j-api from Apache POI (CVE-2026-34478..34481, CVE-2026-49844) -->
          <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>${jackson.version}</version>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${log4j.version}</version>
          </dependency>
+         <!-- CVE-2026-102554 -->
          <dependency>
-            <groupId>com.fasterxml.jackson.datatype</groupId>
-            <artifactId>jackson-datatype-jsr310</artifactId>
-            <version>${jackson.version}</version>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
          </dependency>
+         <!-- Override transitive jsoup (CVE-2026-75140, CVE-2026-71497) -->
          <dependency>
-            <groupId>com.fasterxml.jackson.jakarta.rs</groupId>
-            <artifactId>jackson-jakarta-rs-json-provider</artifactId>
-            <version>${jackson.version}</version>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>${jsoup.version}</version>
          </dependency>
          <dependency>
             <groupId>commons-io</groupId>
