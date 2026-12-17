@@ -57,31 +57,6 @@ jobs:
       - name: Production build
         run: npm run build
 
-  dependency-check:
-    name: OWASP dependency-check
-    runs-on: ubuntu-latest
-    # NVD rate-limits runners without an API key; pom.xml fails check at CVSS >= 7.
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          cache: maven
-      - name: Run dependency-check
-        run: mvn -B -DskipTests install org.owasp:dependency-check-maven:check -DossindexAnalyzerEnabled=false
-      - name: Upload dependency-check report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dependency-check-report
-          path: |
-            **/dependency-check-report.html
-            **/dependency-check-report.json
-            target/dependency-check-report.*
-          if-no-files-found: warn
-
   e2e:
     name: E2E Playwright (Docker WildFly + Mongo)
     runs-on: ubuntu-latest

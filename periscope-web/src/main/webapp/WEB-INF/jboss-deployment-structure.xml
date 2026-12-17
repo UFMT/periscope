@@ -4,7 +4,7 @@
   injeta como módulos implícitos.
 
   Jackson: o servidor traz com.fasterxml.jackson.* 2.17 de forma implícita.
-  O WAR embute a mesma linha 2.17.0 (alinhada ao WildFly) + dataformat-yaml
+  O WAR embute sua própria linha 2.18.13 (com jackson-bom) + dataformat-yaml
   para o SeedBean. Excluímos os módulos do servidor para forçar o uso das
   jars do WEB-INF/lib e evitar mistura de classloaders (já observado com
   NoSuchMethodError em YAMLParser quando core/yaml divergiam).
