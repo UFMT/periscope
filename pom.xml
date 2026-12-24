@@ -21,19 +21,20 @@
       <morphia.version>2.5.3</morphia.version>
       <mongodb.version>5.11.1</mongodb.version>
       <lucene.version>9.12.0</lucene.version>
-      <pdfbox.version>3.0.3</pdfbox.version>
-      <poi.version>5.3.0</poi.version>
+      <pdfbox.version>3.0.8</pdfbox.version>
+      <poi.version>5.5.1</poi.version>
       <jackson.version>2.18.13</jackson.version>
       <log4j.version>2.25.6</log4j.version>
       <guava.version>33.7.2-jre</guava.version>
       <jsoup.version>1.23.2</jsoup.version>
-      <commons-io.version>2.16.1</commons-io.version>
+      <commons-io.version>2.21.0</commons-io.version>
+      <commons-lang3.version>3.22.0</commons-lang3.version>
       <junit.version>5.11.0</junit.version>
       <mockito.version>5.14.2</mockito.version>
       <assertj.version>3.26.3</assertj.version>
       <testcontainers.version>1.21.4</testcontainers.version>
       <jacoco.version>0.8.12</jacoco.version>
-      <dependency-check.version>11.1.1</dependency-check.version>
+      <dependency-check.version>13.1.0</dependency-check.version>
 
       <maven.compiler.plugin.version>3.13.0</maven.compiler.plugin.version>
       <maven.war.plugin.version>3.4.0</maven.war.plugin.version>
@@ -139,6 +140,12 @@
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
             <version>${commons-io.version}</version>
+         </dependency>
+         <!-- Override transitive commons-lang3 (CVE-2025-48924) -->
+         <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>${commons-lang3.version}</version>
          </dependency>
          <dependency>
             <groupId>org.jboss.resteasy</groupId>
@@ -260,7 +267,7 @@
                <configuration>
                   <failBuildOnCVSS>7</failBuildOnCVSS>
                   <!-- OSS Index requires a Sonatype token since 2025; CI has none. NVD remains the source. -->
-                  <ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
+                  <ossIndexAnalyzerEnabled>false</ossIndexAnalyzerEnabled>
                   <ossIndexWarnOnlyOnRemoteErrors>true</ossIndexWarnOnlyOnRemoteErrors>
                   <formats>
                      <format>HTML</format>
