@@ -19,7 +19,8 @@
       <jakartaee.version>10.0.0</jakartaee.version>
       <!-- 2.5.x required for mongodb-driver 5.x (MapCodec became final in bson 5) -->
       <morphia.version>2.5.3</morphia.version>
-      <mongodb.version>5.11.1</mongodb.version>
+      <mongodb.version>5.17.0</mongodb.version>
+      <angus-mail.version>2.0.5</angus-mail.version>
       <lucene.version>9.12.0</lucene.version>
       <pdfbox.version>3.0.8</pdfbox.version>
       <poi.version>5.5.1</poi.version>
@@ -152,6 +153,12 @@
             <artifactId>resteasy-multipart-provider</artifactId>
             <version>6.2.11.Final</version>
             <scope>provided</scope>
+         </dependency>
+         <!-- Override transitive angus-mail from resteasy-multipart-provider (CVE-2025-7962) -->
+         <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>angus-mail</artifactId>
+            <version>${angus-mail.version}</version>
          </dependency>
 
          <dependency>
