@@ -7,6 +7,22 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-24
+
+### Security
+
+- `mongodb-driver` 5.2.1 → 5.17.0 (`CVE-2026-88032`, `CVE-2026-88033`, `CVE-2026-18710`, `CVE-2026-129932`, `CVE-2026-118581`, `CVE-2026-129931`, `CVE-2026-129933`).
+- Jackson 2.17.0 → 2.18.13 (`CVE-2026-54512` a `CVE-2026-54515`).
+- `log4j-api` 2.25.6 (`CVE-2025-68161`, `CVE-2026-34477` a `CVE-2026-34481`, `CVE-2026-49844`), Guava 33.7.2 (`CVE-2026-102554`) e jsoup 1.23.2 (`CVE-2026-75140`, `CVE-2026-71497`).
+- PDFBox 3.0.8 (`CVE-2026-33929`), Apache POI 5.5.1 (`CVE-2025-31672`) e `commons-lang3` 3.22.0 (`CVE-2025-48924`).
+- `angus-mail` 2.0.5 (`CVE-2025-7962`), usado em escopo `provided` e fora do WAR.
+
+### Changed
+
+- OWASP dependency-check movido do CI para um workflow agendado, com o espelho oficial da NVD quando não há `NVD_API_KEY`.
+- GitHub Actions atualizadas para versões em Node.js 24.
+- Hero da landing page centralizado e botão redundante de demonstração removido.
+
 ## [1.0.0] - 2026-11-23
 
 Primeira release estável do Periscope com backend Java 21 / Jakarta EE 10 / WildFly 34,

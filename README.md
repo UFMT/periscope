@@ -59,7 +59,7 @@ A stack de produção inclui:
 | **Interface web** | React 19, Vite, TypeScript, Recharts (`periscope-ui`, i18n `pt-BR` / `en-US`) |
 | **Backend e API** | Java 21, Jakarta EE 10 (JAX-RS, EJB), WildFly 34.0.1.Final, MicroProfile OpenAPI |
 | **Harmonização** | Apache Lucene 9.12.0 (índice Fast-Join) |
-| **Persistência** | MongoDB 7, Morphia 2.5.3, `mongodb-driver-sync` 5.11.1 e GridFS |
+| **Persistência** | MongoDB 7, Morphia 2.5.3, `mongodb-driver-sync` 5.17.0 e GridFS |
 | **Documentos** | Apache POI 5.5.1 e Apache PDFBox 3.0.8 |
 | **Empacotamento** | WAR único (`periscope-web/target/periscope.war`) com EJB e SPA embutidos |
 
