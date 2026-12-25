@@ -7,6 +7,10 @@ on:
     branches: [master]
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     name: Build & unit tests
@@ -33,7 +37,8 @@ jobs:
           distribution: 'temurin'
           cache: maven
       - name: Maven verify with IT profile
-        run: mvn -B verify -Pit
+        # Os testes unitários já rodam no job build; -Dtest só afeta o surefire, não o failsafe
+        run: mvn -B verify -Pit -Dtest=SomenteIT -Dsurefire.failIfNoSpecifiedTests=false
 
   frontend:
     name: Frontend lint, unit tests & build
